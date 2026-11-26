@@ -1,0 +1,32 @@
+cmake_minimum_required(VERSION 3.20)
+
+project(PhysicsLab)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+add_subdirectory(external/raylib)
+
+add_executable(PhysicsLab
+    src/main.cpp
+    src/math/Vector2.cpp
+    src/math/Vector3.cpp
+    src/math/Matrix2.cpp
+    src/math/Matrix3.cpp
+    src/physics/particle.cpp
+    src/physics/UniformGravity.cpp
+    src/integrators/EulerIntegrator.cpp
+    src/simulations/World.cpp
+    src/graphics/Renderer.cpp
+    src/graphics/DebugDraw.cpp
+    src/physics/LaunchForce.cpp
+    src/analysis/DataRecorder.cpp
+    src/simulations/Simulation.cpp
+    src/experiments/ProjectileMotion.cpp
+    src/physics/UniversalGravity.cpp
+    src/integrators/SympleticEulerIntegrator.cpp
+    src/integrators/VerletIntegrator.cpp
+    src/integrators/RK4Integrator.cpp
+)
+target_include_directories(PhysicsLab PRIVATE include)
+target_link_libraries(PhysicsLab PRIVATE raylib)

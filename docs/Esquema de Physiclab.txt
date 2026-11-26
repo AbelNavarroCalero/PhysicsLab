@@ -1,0 +1,25 @@
+HERRAMIENTAS:
+-Cosas que el usuario necesita para poder utilizar la fisica correctamente:
+Mates:
+ -Matrices y Vectores
+Fisica:
+ -Energia, integradores, operadores...
+
+OBJETOS:
+-Entes de nuestros sistemas que utilizaran las herramientas para resolver problemas:
+Fisica:
+ -Particulas, Fuerzas, sistemas(entiendase tambien por particulas un sistema de un conjuto de estas como un sistema solar)
+
+SIMULACIONES:
+-Pretuntas que tenga el usuario y quiera responder, como funciona el mundo:
+ -Tiro parabolico, pendulos, sistemas solares...
+
+DATOS:
+
+ANALISIS DE RESULTADOS:
+ -Responde preguntas que el usuario quiera saber, ej max altura, max velocidad, energeticamente optimo, fuerza del campo...
+
+GRAFICAS:
+-Fisica para no fisicos, sera el encargado de hacer que cualquier persona que quiera pueda entender que esta pasando en la simulacion.
+
+

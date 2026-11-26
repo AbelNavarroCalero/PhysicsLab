@@ -1,0 +1,23 @@
+Dia 2 16/7/26
+Hemos tomado la decision de avandonar MSYS2 por la incompatibilidad y el error winmain que hemos encontrado al linkear, ahora trabajamos con Cmake para poder compilar dnuestro programa
+la primera build parece que ha salido bien pero no abre correctamente el ejecutable del laboratorio.
+
+Dia 3 17/7/26
+Hemos conseguido sobrecargar operadores y hacer que todo funcione, por fin podemos hacer cout de vectores sin tener que escribirlos por partes. Ademas hemos conseguido terminar
+al menos por ahora el archivo Vector2.cpp con varias funciones para los vectores bidimensionales. :).
+
+Semana 1: 18-25 Julio 2026
+Durante estos dias posteriores al Dia 3 estuve trabajando en otro lugar, por tanto no se pudo actualizar el contenido del diaria a la vez que el codigo, en estos dias hemos conseguido
+terminar toda la parte del algebra lineal, tenemos listos Vector2, Vector3, Matrix2 y Matrix3. Ahora me propongo comenzar con los objetos fisicos y las primeras simulaciones, 
+si todo va bien cuando termine de programar la primera simulacion pasaremos a dibujar nuestro primer tiro parabolico y a analizar los datos obtenidos en el experimento.
+
+28/7/26
+He terminado por fin el archivo World.h y .cpp, asi que mañana si todo va bien quedara depurar el codigo y tratar de lanzar nuestra primera simulacion!
+
+29/7/26
+He lanzado la primera simulacion, una pelota de masa 10Kg cayendo bajo la fuerza de la gravedad terrestre, ha funcionado correctamente a la primera. El objetivo para mañana es conseguir
+dibujar nuestra simulacion, he optado por utilizar raylib para dibujar, a ver que tal sale esto.
+
+19/8/26
+Despues de una semana de fiesta he retomado la programacion, ahora mismo estamos trabajando en ProjectileMotion, una class que nos permitira crear mundos aptos para tiros
+parabolicos de manera mas limpia y sencilla, el siguiente paso es el Optimizer.
