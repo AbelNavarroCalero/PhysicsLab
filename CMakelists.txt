@@ -27,6 +27,8 @@ add_executable(PhysicsLab
     src/integrators/SympleticEulerIntegrator.cpp
     src/integrators/VerletIntegrator.cpp
     src/integrators/RK4Integrator.cpp
+    src/simulations/Presets.cpp
+    src/ui/Render.cpp
 )
 target_include_directories(PhysicsLab PRIVATE include)
 target_link_libraries(PhysicsLab PRIVATE raylib)

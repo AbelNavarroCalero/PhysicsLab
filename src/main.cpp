@@ -7,6 +7,8 @@
 #include "simulations/Simulation.h"
 #include "experiments/ProjectileMotion.h"
 #include "integrators/Integrators.h"
+#include "ui/Render.h"
+#include "simulations/Presets.h"
 #include <raylib.h>
 #include <iomanip>
 #include <iostream>
@@ -21,10 +23,13 @@ using namespace PhysicsLab::physics;
 using namespace PhysicsLab::analysis;
 using namespace PhysicsLab::simulation;
 using namespace PhysicsLab::experiments;
+using namespace PhysicsLab::ui;
 
 int main(){
 
-    /*InitWindow(1280, 720, "PhysicsLab-Test1");
+    //VISUALIZACIÓN TIRO PARABÓLICO.
+    /*
+    InitWindow(1280, 720, "PhysicsLab-Test1");
 
     SetTargetFPS(60);
 
@@ -39,7 +44,7 @@ int main(){
 
     DataRecorder recorder;
 
-    LaunchForce lanzamiento(750, 45, 0.1);
+    LaunchForce lanzamiento(100, 45, 0.1);
 
     UniformGravity gravedad(Vec3(0,-9.8,0));
 
@@ -76,15 +81,14 @@ int main(){
     //cout << sim.recorder.GetNumber() << endl;
 
     CloseWindow();
+
+    */
+    
+
+    // OPTIMIZACIÓN DE ÁNGULOS
+    /*
    
    bool DataRecord=true;
-    LaunchForce lanzamiento(100, 80, 0.1);
-    UniformGravity gravedad(Vec3(0, -9.8, 0));
-    EulerIntegrator integrador;
-
-    std::vector<Force*> fuerzas = { &gravedad };
-
-    ProjectileMotion::OptimizeWeighted(pelota, lanzamiento, fuerzas, integrador, 1, 0, 90, 0.001, 5, 0.33, 0.33, 0.34);
     
 
     // Partícula inicial.
@@ -155,6 +159,9 @@ int main(){
 
     return 0;
     */
+    
+   //PRUEBAS GRAVITACIÓN
+    /*
 
     InitWindow(1280, 720, "PhysicsLab - Trayectorias 3 Cuerpos");
     SetTargetFPS(60);
@@ -248,5 +255,59 @@ int main(){
     }
 
     CloseWindow();
+    */
+
+
+    InitWindow(1280, 720, "PhysicsLab - N-Body Simulation Engine");
+    SetTargetFPS(60);
+
+    EulerIntegrator Euler;
+    SympleticEulerIntegrator symEuler;
+    VerletIntegrator verlet;
+    RK4Integrator rk4;
+    Integrator* integrators[] = { &Euler, &symEuler, &verlet, &rk4 };
+
+    UniversalGravity gravity;
+    World world;
+    world.AddInteraction(&gravity);
+
+    auto scenarios = Presets::GetDefaultScenarios();
+    int activeScenario = 0;
+    int activeIntegrator = 2; // Arranca en RK4
+    bool paused = false;
+
+    Presets::Apply(scenarios[activeScenario], world, gravity);
+    world.SetIntegrator(*integrators[activeIntegrator]);
+
+    Render renderer(1280, 720);
+    renderer.ClearTrails(world.GetParticles().size());
+
+    while (!WindowShouldClose()) {
+        if (!paused) {
+            const auto& cfg = scenarios[activeScenario];
+            for (int s = 0; s < cfg.substeps; ++s) {
+                world.Step(cfg.dt);
+                renderer.RecordTrails(world);
+            }
+        }
+
+        BeginDrawing();
+        UIActions actions = renderer.Draw(world, scenarios, activeScenario, activeIntegrator, paused);
+        EndDrawing();
+
+        if (actions.togglePause) paused = !paused;
+        if (actions.selectedIntegrator >= 0) {
+            activeIntegrator = actions.selectedIntegrator;
+            world.SetIntegrator(*integrators[activeIntegrator]);
+        }
+        if (actions.selectedScenario >= 0 || actions.resetScenario) {
+            if (actions.selectedScenario >= 0) activeScenario = actions.selectedScenario;
+            Presets::Apply(scenarios[activeScenario], world, gravity);
+            renderer.ClearTrails(world.GetParticles().size());
+        }
+    }
+
+    CloseWindow();
     return 0;
 }
+

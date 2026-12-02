@@ -72,4 +72,9 @@ using namespace PhysicsLab::physics;
         return particles;
     }
 
+    void World::ClearParticles(){
+        particles.clear();
+        time = 0.0;
+    }
+
     

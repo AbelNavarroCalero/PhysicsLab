@@ -41,4 +41,7 @@ class World{
 
     std::vector<PhysicsLab::physics::Particle>& GetParticles();
 
+    void ClearParticles();
+    
+
 };
