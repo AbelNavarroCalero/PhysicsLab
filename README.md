@@ -18,6 +18,12 @@ Designed to explore numerical stability, symplectic integration, and orbital dyn
 
 ---
 
+## Simulation Preview
+
+| Three-Body Figure-Eight Choreography | Integrator & Telemetry View |
+| :---: | :---: |
+| ![Figure-Eight Orbit](assets/figure_eight_demo.png) | ![Telemetry View](assets/integrator_comparison.png) |
+
 ## Project Structure
 
 ```text
@@ -33,3 +39,4 @@ PhysicsLab/
     ├── physics/
     ├── simulations/
     └── ui/
+    
