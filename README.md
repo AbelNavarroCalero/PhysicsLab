@@ -22,7 +22,7 @@ Designed to explore numerical stability, symplectic integration, and orbital dyn
 
 | Three-Body Figure-Eight Choreography | high-excentricity Orbit |
 | :---: | :---: |
-| ![Figure-Eight Orbit](assets/figure_eight_demo.png) | ![High-Excentricity Orbit](assets/high-excentricity demo.png) |
+| ![Figure-Eight Orbit](assets/figure_eight_demo.png) | ![High-Excentricity Orbit](assets/high-excentricity dem.png) |
 
 ## Project Structure
 
